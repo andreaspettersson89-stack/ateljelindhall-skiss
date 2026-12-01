@@ -63,6 +63,13 @@
   .stang { float:right; font-size:30px; background:none; border:0; cursor:pointer; }
   form label { display:block; font-size:15px; margin:12px 0 4px; color:var(--mjuk); }
   form input, form textarea { width:100%; font:inherit; padding:11px 12px; border:1px solid #ddd2c0; border-radius:10px; background:#fff; }
+  .ramval { display:grid; gap:10px; margin:6px 0 4px; }
+  .val { display:flex !important; align-items:center; gap:12px; margin:0 !important; padding:12px 16px; border:1px solid #ddd2c0; border-radius:14px; background:#fff; cursor:pointer; color:var(--ink) !important; font-size:17px !important; }
+  .val input { width:auto; accent-color:var(--terra); transform:scale(1.3); }
+  .val span { flex:1; } .val small { color:var(--mjuk); font-size:14px; }
+  .val b { font-family:Fraunces, serif; font-weight:600; font-size:20px; white-space:nowrap; }
+  .val b.vantar { font-family:inherit; font-size:15px; font-weight:600; color:var(--mjuk); }
+  .val:has(input:checked) { border-color:var(--terra); background:#fbf3ec; }
   .tack { background:#e3e8dc; padding:16px; border-radius:12px; }
   @media (max-width:760px) { .berattelse, .ark .inne { grid-template-columns:1fr; } .berattelse img { max-width:220px; } }
 </style>
@@ -136,7 +143,7 @@
     <section class="tema"><h2>${t}</h2><p class="under">${u} Svep i sidled.</p>
       <div class="rad">${VERK.filter(v => v.tema === t).sort((a,b) => a.sald - b.sald).map(v => `
         <div class="tavla" onclick="visa(${v.nr})"><img src="${v.bild}" alt="${v.titel}" loading="lazy">
-          <h3>${v.titel}</h3><div class="info"><span>${v.storlek} cm</span>${v.sald ? '<span class="sald">Såld</span>' : `<span>${kr(v.pris)}</span>`}</div></div>`).join("")}
+          <h3>${v.titel}</h3><div class="info"><span>${v.storlek} cm</span>${v.sald ? '<span class="sald">Såld</span>' : `<span>från ${kr(v.pris)}</span>`}</div></div>`).join("")}
       </div></section>`).join("");
 
   document.getElementById("varor").innerHTML = BUTIK.map(b => `
@@ -144,9 +151,16 @@
       <div class="in"><span class="pill">${b.typ === "paket" ? "Paket" : b.typ}</span><h3>${b.titel}</h3><p>${b.text}</p>
       <p><strong>Pris: — kr</strong></p><button class="knapp" onclick="visaVara('${b.titel}')">Jag vill köpa</button></div></div>`).join("");
 
-  function formular(vad) {
+  function ramval(v) {
+    const t = RAM[v.storlek];
+    return `<div class="ramval">
+      <label class="val"><input type="radio" name="ram" checked> <span><strong>Utan ram</strong><br><small>Bara tavlan, oinramad</small></span><b>${kr(v.pris)}</b></label>
+      <label class="val"><input type="radio" name="ram"> <span><strong>Med ram</strong><br><small>Inramad och klar att hänga</small></span>${t ? `<b>${kr(v.pris + t)}</b>` : `<b class="vantar">pris kommer</b>`}</label>
+    </div>`;
+  }
+  function formular(vad, extra = "") {
     return `<form onsubmit="skissSkicka(event,this)">
-      <p><strong>Jag vill köpa "${vad}"</strong><br><span style="color:var(--mjuk);font-size:16px">Skicka en rad så hör jag av mig om betalning (Swish) och hämtning eller frakt.</span></p>
+      <p><strong>Jag vill köpa "${vad}"</strong><br><span style="color:var(--mjuk);font-size:16px">Skicka en rad så hör jag av mig om betalning (Swish) och hämtning eller frakt.</span></p>${extra}
       <label>Namn</label><input required><label>Mejl eller telefon</label><input required>
       <label>Meddelande (valfritt)</label><textarea rows="3"></textarea>
       <p><button class="knapp">Skicka förfrågan</button></p></form>`;
@@ -156,8 +170,7 @@
     document.getElementById("ark").innerHTML = `<button class="stang" onclick="stang()" aria-label="Stäng">×</button>
       <div class="inne"><img src="${v.bild}" alt="${v.titel}"><div>
         <h2>${v.titel}</h2><p style="color:var(--mjuk)">Akvarell · ${v.storlek} cm · ${v.tema}</p>
-        <p style="font-family:Fraunces,serif;font-size:28px;margin:10px 0">${v.sald ? "Såld" : kr(v.pris)}</p>
-        ${v.sald ? "<p>Den här har hittat ett hem. Vill du ha något liknande? Jag tar gärna beställningar – hör av dig.</p>" : formular(v.titel)}
+        ${v.sald ? '<p style="font-family:Fraunces,serif;font-size:28px;margin:10px 0">Såld</p><p>Den här har hittat ett hem. Vill du ha något liknande? Jag tar gärna beställningar – hör av dig.</p>' : formular(v.titel, ramval(v))}
       </div></div>`;
     document.getElementById("arkhallare").classList.add("oppen");
   }

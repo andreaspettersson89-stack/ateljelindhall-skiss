@@ -35,6 +35,9 @@ const OM_MIG = [
   "Inom akvarellmåleriet är jag huvudsakligen självlärd men har gått kurser hos olika konstnärer för att utveckla mitt måleri och få inspiration.",
 ];
 
+// Tillägg för ram per storlek. null = Louice har inte satt pris än.
+const RAM = { "30×30": null, "30×40": null, "40×40": null, "40×50": null, "50×40": null, "50×60": null, "50×70": null };
+
 const kr = (n) => n.toLocaleString("sv-SE") + " kr";
 
 // Förfrågan: i skissen skickas ingenting.
