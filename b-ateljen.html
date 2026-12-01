@@ -71,6 +71,7 @@
   .val b.vantar { font-family:inherit; font-size:15px; font-weight:600; color:var(--mjuk); }
   .val:has(input:checked) { border-color:var(--terra); background:#fbf3ec; }
   .steg { font-weight:600; margin:18px 0 8px; }
+  .bra { font-size:15px; color:var(--mjuk); margin:8px 2px 0; }
   .val.av { opacity:.45; cursor:not-allowed; }
   .ramnot { background:#fbf3ec; border-radius:12px; padding:10px 14px; font-size:15px; margin:10px 0 0; }
   .tack { background:#e3e8dc; padding:16px; border-radius:12px; }
@@ -157,15 +158,15 @@
   function ramval(v) {
     const t = RAM[v.storlek];
     return `<div class="ramval">
-      <label class="val"><input type="radio" name="ram" value="utan" checked onchange="kollaFrakt(this.form)"> <span><strong>Utan ram</strong><br><small>Bara tavlan, oinramad</small></span><b>${kr(v.pris)}</b></label>
-      <label class="val"><input type="radio" name="ram" value="med" onchange="kollaFrakt(this.form)"> <span><strong>Med ram</strong><br><small>Inramad och klar att hänga</small></span>${t ? `<b>${kr(v.pris + t)}</b>` : `<b class="vantar">pris kommer</b>`}</label>
-    </div>`;
+      <label class="val"><input type="radio" name="ram" value="utan" checked onchange="kollaFrakt(this.form)"> <span><strong>Utan ram</strong><br><small>I passepartout med syrafri bakskiva. Klar att sätta direkt i en ram.</small></span><b>${kr(v.pris)}</b></label>
+      <label class="val"><input type="radio" name="ram" value="med" onchange="kollaFrakt(this.form)"> <span><strong>Med ram</strong><br><small>Inramad med glas, passepartout och syrafri bakskiva. Klar att hänga.</small></span>${t ? `<b>${kr(v.pris + t)}</b>` : `<b class="vantar">pris kommer</b>`}</label>
+    </div><p class="bra">Syrafritt material skyddar akvarellen, så att papperet inte gulnar med åren.</p>`;
   }
   const prisEller = (n) => n ? `<b>${kr(n)}</b>` : `<b class="vantar">pris kommer</b>`;
   function leveransval(tavla) {
     return `<p class="steg">Hur vill du få ${tavla ? "tavlan" : "den"}?</p><div class="ramval">
       <label class="val"><input type="radio" name="lev" value="hamta" checked> <span><strong>Hämta i ateljén</strong><br><small>Runtuna, utmed väg 223. Vi bestämmer en tid.</small></span><b>0 kr</b></label>
-      <label class="val frakt"><input type="radio" name="lev" value="frakt"> <span><strong>Skickas med post</strong><br><small>${tavla ? "Inom Sverige. Bara oinramade tavlor, packade platt." : "Inom Sverige."}</small></span>${prisEller(tavla ? FRAKT.tavla : FRAKT.kort)}</label>
+      <label class="val frakt"><input type="radio" name="lev" value="frakt"> <span><strong>Skickas med post</strong><br><small>${tavla ? "Inom Sverige. Tavlor utan ram, packade platt i passepartout." : "Inom Sverige."}</small></span>${prisEller(tavla ? FRAKT.tavla : FRAKT.kort)}</label>
       <label class="val"><input type="radio" name="lev" value="annat"> <span><strong>Något annat</strong><br><small>T.ex. lämnas i Nyköping. Skriv i meddelandet.</small></span><b>&nbsp;</b></label>
     </div>${tavla ? '<p class="ramnot" hidden>Inramade tavlor med glas skickas inte, eftersom glaset kan gå sönder på vägen. Hämta i ateljén eller välj "Något annat".</p>' : ""}`;
   }
