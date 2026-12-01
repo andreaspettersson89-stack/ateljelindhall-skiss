@@ -1,32 +1,33 @@
 // Skissdata: tavlorna som de står på ateljelindhall.com/galleri (1/12 2026).
-// Priserna är dagens priser, inga nya är bestämda.
+// Priserna höjda 1/12 (Andreas/farmor): 30×30 1200, 30×40 1900, 40×40 2300, 40×50 2800, 50×70 3700.
+// Sålda tavlor har kvar sitt gamla pris (visas inte).
 const VERK = [
-  { nr: 1,  titel: "Balans",                bild: "bilder/01.jpg", storlek: "40×40", pris: 1800, sald: false, tema: "Stad & människor" },
-  { nr: 2,  titel: "Härliga Hugo",          bild: "bilder/02.jpg", storlek: "30×40", pris: 1500, sald: false, tema: "Djur & natur" },
+  { nr: 1,  titel: "Balans",                bild: "bilder/01.jpg", storlek: "40×40", pris: 2300,  sald: false, tema: "Stad & människor" },
+  { nr: 2,  titel: "Härliga Hugo",          bild: "bilder/02.jpg", storlek: "30×40", pris: 1900,  sald: false, tema: "Djur & natur" },
   { nr: 3,  titel: "Byggarbetsplats",       bild: "bilder/03.jpg", storlek: "50×60", pris: 2900, sald: true,  tema: "Stad & människor" },
-  { nr: 4,  titel: "Med sikte på kottarna", bild: "bilder/04.jpg", storlek: "40×50", pris: 2200, sald: false, tema: "Djur & natur" },
-  { nr: 5,  titel: "Staden",                bild: "bilder/05.jpg", storlek: "40×50", pris: 2200, sald: false, tema: "Stad & människor" },
-  { nr: 6,  titel: "7:ans spårvagn",        bild: "bilder/06.jpg", storlek: "40×50", pris: 2200, sald: false, tema: "Stad & människor" },
-  { nr: 7,  titel: "Stor humla",            bild: "bilder/07.jpg", storlek: "50×40", pris: 1900, sald: false, tema: "Djur & natur" },
-  { nr: 8,  titel: "Stugbyn",               bild: "bilder/08.jpg", storlek: "50×70", pris: 2900, sald: false, tema: "Landskap & ljus" },
+  { nr: 4,  titel: "Med sikte på kottarna", bild: "bilder/04.jpg", storlek: "40×50", pris: 2800,  sald: false, tema: "Djur & natur" },
+  { nr: 5,  titel: "Staden",                bild: "bilder/05.jpg", storlek: "40×50", pris: 2800,  sald: false, tema: "Stad & människor" },
+  { nr: 6,  titel: "7:ans spårvagn",        bild: "bilder/06.jpg", storlek: "40×50", pris: 2800,  sald: false, tema: "Stad & människor" },
+  { nr: 7,  titel: "Stor humla",            bild: "bilder/07.jpg", storlek: "50×40", pris: 2800,  sald: false, tema: "Djur & natur" },
+  { nr: 8,  titel: "Stugbyn",               bild: "bilder/08.jpg", storlek: "50×70", pris: 3700,  sald: false, tema: "Landskap & ljus" },
   { nr: 9,  titel: "Skymning",              bild: "bilder/09.jpg", storlek: "50×70", pris: 3200, sald: true,  tema: "Landskap & ljus" },
-  { nr: 10, titel: "Prästkrage",            bild: "bilder/10.jpg", storlek: "30×30", pris: 900,  sald: false, tema: "Djur & natur" },
-  { nr: 11, titel: "Solnedgång",            bild: "bilder/11.jpg", storlek: "40×50", pris: 2200, sald: false, tema: "Landskap & ljus" },
-  { nr: 12, titel: "Kallt landskap",        bild: "bilder/12.jpg", storlek: "50×70", pris: 2900, sald: false, tema: "Landskap & ljus" },
+  { nr: 10, titel: "Prästkrage",            bild: "bilder/10.jpg", storlek: "30×30", pris: 1200,   sald: false, tema: "Djur & natur" },
+  { nr: 11, titel: "Solnedgång",            bild: "bilder/11.jpg", storlek: "40×50", pris: 2800,  sald: false, tema: "Landskap & ljus" },
+  { nr: 12, titel: "Kallt landskap",        bild: "bilder/12.jpg", storlek: "50×70", pris: 3700,  sald: false, tema: "Landskap & ljus" },
   { nr: 13, titel: "Färgglatt",             bild: "bilder/13.jpg", storlek: "40×50", pris: 2200, sald: true,  tema: "Stad & människor" },
-  { nr: 14, titel: "Hand i hand",           bild: "bilder/14.jpg", storlek: "50×40", pris: 2200, sald: false, tema: "Stad & människor" },
+  { nr: 14, titel: "Hand i hand",           bild: "bilder/14.jpg", storlek: "50×40", pris: 2800,  sald: false, tema: "Stad & människor" },
   { nr: 15, titel: "Vänner",                bild: "bilder/15.jpg", storlek: "50×40", pris: 2200, sald: true,  tema: "Landskap & ljus" },
-  { nr: 16, titel: "Skogens guld",          bild: "bilder/16.jpg", storlek: "40×40", pris: 1800, sald: false, tema: "Djur & natur" },
+  { nr: 16, titel: "Skogens guld",          bild: "bilder/16.jpg", storlek: "40×40", pris: 2300,  sald: false, tema: "Djur & natur" },
   { nr: 17, titel: "Trandans",              bild: "bilder/17.jpg", storlek: "30×30", pris: 900,  sald: true,  tema: "Djur & natur" },
-  { nr: 18, titel: "Kristallkrona",         bild: "bilder/18.jpg", storlek: "50×70", pris: 2900, sald: false, tema: "Stad & människor" },
+  { nr: 18, titel: "Kristallkrona",         bild: "bilder/18.jpg", storlek: "50×70", pris: 3700,  sald: false, tema: "Stad & människor" },
 ];
 
 // Kort, kalendrar och paket: påhittade exempel, Louice sätter innehåll och pris.
 const BUTIK = [
-  { typ: "kort",     titel: "Konstkort med kuvert",   text: "Dina motiv som kort. Välj fritt bland motiven.", bild: "bilder/22.jpg" },
-  { typ: "kalender", titel: "Kalender 2027",          text: "Tolv akvareller, en för varje månad.",           bild: "bilder/21.jpg" },
-  { typ: "paket",    titel: "Kortpaket – 5 valfria",  text: "Fem kort till lägre styckpris.",                 bild: "bilder/10.jpg" },
-  { typ: "paket",    titel: "Julklappen",             text: "Kalender + 3 kort, inslaget och klart.",         bild: "bilder/21.jpg" },
+  { typ: "kort",     titel: "Originalkort",           text: "Handmålade akvareller i kortformat. Varje kort är unikt. Olika storlekar.", bild: "bilder/22.jpg" },
+  { typ: "kort",     titel: "Tryckta kort 13×10 cm",  text: "Mina motiv som kort, t.ex. för födelsedagshälsningar. Styck eller 5-pack.", bild: "bilder/10.jpg" },
+  { typ: "kalender", titel: "Kalender 2027",          text: "Väggkalender med mina akvareller.",              bild: "bilder/21.jpg" },
+  { typ: "paket",    titel: "Julklappen",             text: "Kalender + 5 tryckta kort, inslaget och klart.", bild: "bilder/21.jpg" },
 ];
 
 const OM_MIG = [
