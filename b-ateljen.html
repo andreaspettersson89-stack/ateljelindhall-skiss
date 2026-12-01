@@ -70,6 +70,9 @@
   .val b { font-family:Fraunces, serif; font-weight:600; font-size:20px; white-space:nowrap; }
   .val b.vantar { font-family:inherit; font-size:15px; font-weight:600; color:var(--mjuk); }
   .val:has(input:checked) { border-color:var(--terra); background:#fbf3ec; }
+  .steg { font-weight:600; margin:18px 0 8px; }
+  .val.av { opacity:.45; cursor:not-allowed; }
+  .ramnot { background:#fbf3ec; border-radius:12px; padding:10px 14px; font-size:15px; margin:10px 0 0; }
   .tack { background:#e3e8dc; padding:16px; border-radius:12px; }
   @media (max-width:760px) { .berattelse, .ark .inne { grid-template-columns:1fr; } .berattelse img { max-width:220px; } }
 </style>
@@ -154,13 +157,28 @@
   function ramval(v) {
     const t = RAM[v.storlek];
     return `<div class="ramval">
-      <label class="val"><input type="radio" name="ram" checked> <span><strong>Utan ram</strong><br><small>Bara tavlan, oinramad</small></span><b>${kr(v.pris)}</b></label>
-      <label class="val"><input type="radio" name="ram"> <span><strong>Med ram</strong><br><small>Inramad och klar att hänga</small></span>${t ? `<b>${kr(v.pris + t)}</b>` : `<b class="vantar">pris kommer</b>`}</label>
+      <label class="val"><input type="radio" name="ram" value="utan" checked onchange="kollaFrakt(this.form)"> <span><strong>Utan ram</strong><br><small>Bara tavlan, oinramad</small></span><b>${kr(v.pris)}</b></label>
+      <label class="val"><input type="radio" name="ram" value="med" onchange="kollaFrakt(this.form)"> <span><strong>Med ram</strong><br><small>Inramad och klar att hänga</small></span>${t ? `<b>${kr(v.pris + t)}</b>` : `<b class="vantar">pris kommer</b>`}</label>
     </div>`;
+  }
+  const prisEller = (n) => n ? `<b>${kr(n)}</b>` : `<b class="vantar">pris kommer</b>`;
+  function leveransval(tavla) {
+    return `<p class="steg">Hur vill du få ${tavla ? "tavlan" : "den"}?</p><div class="ramval">
+      <label class="val"><input type="radio" name="lev" value="hamta" checked> <span><strong>Hämta i ateljén</strong><br><small>Runtuna, utmed väg 223. Vi bestämmer en tid.</small></span><b>0 kr</b></label>
+      <label class="val frakt"><input type="radio" name="lev" value="frakt"> <span><strong>Skickas med post</strong><br><small>${tavla ? "Inom Sverige. Bara oinramade tavlor, packade platt." : "Inom Sverige."}</small></span>${prisEller(tavla ? FRAKT.tavla : FRAKT.kort)}</label>
+      <label class="val"><input type="radio" name="lev" value="annat"> <span><strong>Något annat</strong><br><small>T.ex. lämnas i Nyköping. Skriv i meddelandet.</small></span><b>&nbsp;</b></label>
+    </div>${tavla ? '<p class="ramnot" hidden>Inramade tavlor med glas skickas inte, eftersom glaset kan gå sönder på vägen. Hämta i ateljén eller välj "Något annat".</p>' : ""}`;
+  }
+  function kollaFrakt(f) {
+    const med = f.querySelector('input[name="ram"]:checked')?.value === "med";
+    const fr = f.querySelector('input[name="lev"][value="frakt"]');
+    fr.disabled = med; fr.closest(".val").classList.toggle("av", med);
+    if (med && fr.checked) f.querySelector('input[name="lev"][value="hamta"]').checked = true;
+    f.querySelector(".ramnot").hidden = !med;
   }
   function formular(vad, extra = "") {
     return `<form onsubmit="skissSkicka(event,this)">
-      <p><strong>Jag vill köpa "${vad}"</strong><br><span style="color:var(--mjuk);font-size:16px">Skicka en rad så hör jag av mig om betalning (Swish) och hämtning eller frakt.</span></p>${extra}
+      <p><strong>Jag vill köpa "${vad}"</strong><br><span style="color:var(--mjuk);font-size:16px">Skicka en rad så hör jag av mig om betalning (Swish).</span></p>${extra}
       <label>Namn</label><input required><label>Mejl eller telefon</label><input required>
       <label>Meddelande (valfritt)</label><textarea rows="3"></textarea>
       <p><button class="knapp">Skicka förfrågan</button></p></form>`;
@@ -170,12 +188,12 @@
     document.getElementById("ark").innerHTML = `<button class="stang" onclick="stang()" aria-label="Stäng">×</button>
       <div class="inne"><img src="${v.bild}" alt="${v.titel}"><div>
         <h2>${v.titel}</h2><p style="color:var(--mjuk)">Akvarell · ${v.storlek} cm · ${v.tema}</p>
-        ${v.sald ? '<p style="font-family:Fraunces,serif;font-size:28px;margin:10px 0">Såld</p><p>Den här har hittat ett hem. Vill du ha något liknande? Jag tar gärna beställningar – hör av dig.</p>' : formular(v.titel, ramval(v))}
+        ${v.sald ? '<p style="font-family:Fraunces,serif;font-size:28px;margin:10px 0">Såld</p><p>Den här har hittat ett hem. Vill du ha något liknande? Jag tar gärna beställningar – hör av dig.</p>' : formular(v.titel, '<p class="steg">Med eller utan ram?</p>' + ramval(v) + leveransval(true))}
       </div></div>`;
     document.getElementById("arkhallare").classList.add("oppen");
   }
   function visaVara(t) {
-    document.getElementById("ark").innerHTML = `<button class="stang" onclick="stang()" aria-label="Stäng">×</button><div style="max-width:560px;margin:auto">${formular(t)}</div>`;
+    document.getElementById("ark").innerHTML = `<button class="stang" onclick="stang()" aria-label="Stäng">×</button><div style="max-width:560px;margin:auto">${formular(t, leveransval(false))}</div>`;
     document.getElementById("arkhallare").classList.add("oppen");
   }
   function stang() { document.getElementById("arkhallare").classList.remove("oppen"); }

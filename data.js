@@ -38,6 +38,9 @@ const OM_MIG = [
 // Tillägg för ram per storlek. null = Louice har inte satt pris än.
 const RAM = { "30×30": null, "30×40": null, "40×40": null, "40×50": null, "50×40": null, "50×60": null, "50×70": null };
 
+// Frakt inom Sverige. null = Louice har inte satt pris än.
+const FRAKT = { tavla: null, kort: null };
+
 const kr = (n) => n.toLocaleString("sv-SE") + " kr";
 
 // Förfrågan: i skissen skickas ingenting.
