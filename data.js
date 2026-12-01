@@ -35,8 +35,9 @@ const OM_MIG = [
   "Inom akvarellmåleriet är jag huvudsakligen självlärd men har gått kurser hos olika konstnärer för att utveckla mitt måleri och få inspiration.",
 ];
 
-// Tillägg för ram per storlek. null = Louice har inte satt pris än.
-const RAM = { "30×30": null, "30×40": null, "40×40": null, "40×50": null, "50×40": null, "50×60": null, "50×70": null };
+// Tillägg för ram per storlek (glas, passepartout, syrafri bakskiva + arbete). Beslutat 1/12:
+// små +450, mellan +550, stora +650. Andra mått = offert (saknas i listan → "offert").
+const RAM = { "30×30": 450, "30×40": 450, "40×40": 550, "40×50": 550, "50×40": 550, "50×50": 650, "50×60": 650, "50×70": 650 };
 
 // Frakt inom Sverige. null = Louice har inte satt pris än.
 const FRAKT = { tavla: null, kort: null };

@@ -159,7 +159,7 @@
     const t = RAM[v.storlek];
     return `<div class="ramval">
       <label class="val"><input type="radio" name="ram" value="utan" checked onchange="kollaFrakt(this.form)"> <span><strong>Utan ram</strong><br><small>I passepartout med syrafri bakskiva. Klar att sätta direkt i en ram.</small></span><b>${kr(v.pris)}</b></label>
-      <label class="val"><input type="radio" name="ram" value="med" onchange="kollaFrakt(this.form)"> <span><strong>Med ram</strong><br><small>Inramad med glas, passepartout och syrafri bakskiva. Klar att hänga.</small></span>${t ? `<b>${kr(v.pris + t)}</b>` : `<b class="vantar">pris kommer</b>`}</label>
+      <label class="val"><input type="radio" name="ram" value="med" onchange="kollaFrakt(this.form)"> <span><strong>Med ram</strong><br><small>Inramad med glas, passepartout och syrafri bakskiva. Klar att hänga.</small></span>${t ? `<b>${kr(v.pris + t)}</b>` : `<b class="vantar">offert</b>`}</label>
     </div><p class="bra">Syrafritt material skyddar akvarellen, så att papperet inte gulnar med åren.</p>`;
   }
   const prisEller = (n) => n ? `<b>${kr(n)}</b>` : `<b class="vantar">pris kommer</b>`;
@@ -188,7 +188,7 @@
     const v = VERK.find(x => x.nr === nr);
     document.getElementById("ark").innerHTML = `<button class="stang" onclick="stang()" aria-label="Stäng">×</button>
       <div class="inne"><img src="${v.bild}" alt="${v.titel}"><div>
-        <h2>${v.titel}</h2><p style="color:var(--mjuk)">Akvarell · ${v.storlek} cm · ${v.tema}</p>
+        <h2>${v.titel}</h2><p style="color:var(--mjuk)">Akvarell · ${v.storlek} cm · ${v.tema}${v.sald ? "" : `<br>Passar i en ram ${v.storlek} cm`}</p>
         ${v.sald ? '<p style="font-family:Fraunces,serif;font-size:28px;margin:10px 0">Såld</p><p>Den här har hittat ett hem. Vill du ha något liknande? Jag tar gärna beställningar – hör av dig.</p>' : formular(v.titel, '<p class="steg">Med eller utan ram?</p>' + ramval(v) + leveransval(true))}
       </div></div>`;
     document.getElementById("arkhallare").classList.add("oppen");
