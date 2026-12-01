@@ -41,9 +41,11 @@
   .butik { background:#ece2d1; margin-top:60px; padding-bottom:70px; }
   .butik h2 { font-size:40px; margin:0 0 6px; }
   .varor { display:grid; grid-template-columns:repeat(auto-fit,minmax(230px,1fr)); gap:22px; margin-top:24px; }
-  .vara { background:var(--kort); border-radius:18px; overflow:hidden; }
+  .vara { background:var(--kort); border-radius:18px; overflow:hidden; display:flex; flex-direction:column; }
   .vara img { width:100%; height:170px; object-fit:cover; display:block; }
-  .vara .in { padding:16px 18px 20px; }
+  .vara .in { padding:16px 18px 20px; flex:1; display:flex; flex-direction:column; }
+  .vara .pris { margin:auto 0 12px; padding-top:6px; font-family:Fraunces, serif; font-weight:600; font-size:22px; color:var(--ink); }
+  .vara .knapp, .vara .pill { align-self:flex-start; }
   .vara h3 { font-size:22px; margin:0 0 4px; }
   .vara p { margin:0 0 12px; color:var(--mjuk); font-size:16px; }
   .vara.paket { outline:3px solid var(--salvia); }
@@ -155,7 +157,7 @@
   document.getElementById("varor").innerHTML = BUTIK.map(b => `
     <div class="vara ${b.typ === "paket" ? "paket" : ""}"><img src="${b.bild}" alt="">
       <div class="in"><span class="pill">${b.typ === "paket" ? "Paket" : b.typ}</span><h3>${b.titel}</h3><p>${b.text}</p>
-      <p><strong>${b.pris || "Pris: — kr"}</strong></p><button class="knapp" onclick="visaVara('${b.titel}')">Jag vill köpa</button></div></div>`).join("");
+      <p class="pris">${b.pris || "Pris: — kr"}</p><button class="knapp" onclick="visaVara('${b.titel}')">Jag vill köpa</button></div></div>`).join("");
 
   function ramval(v) {
     const t = RAM[v.storlek];
