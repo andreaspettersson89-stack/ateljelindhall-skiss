@@ -71,6 +71,8 @@
   .val b.vantar { font-family:inherit; font-size:15px; font-weight:600; color:var(--mjuk); }
   .val:has(input:checked) { border-color:var(--terra); background:#fbf3ec; }
   .steg { font-weight:600; margin:18px 0 8px; }
+  .gdpr { font-size:14px; color:var(--mjuk); margin:4px 0 0; }
+  footer a { color:#fff; }
   .bra { font-size:15px; color:var(--mjuk); margin:8px 2px 0; }
   .val.av { opacity:.45; cursor:not-allowed; }
   .ramnot { background:#fbf3ec; border-radius:12px; padding:10px 14px; font-size:15px; margin:10px 0 0; }
@@ -122,7 +124,7 @@
 <footer id="kontakt">
   <div><h3>Ateljé Lindhäll</h3>Louice Pettersson<br>Runtuna, 15 km från Nyköping utmed väg 223</div>
   <div><h3>Öppet</h3>Sista söndagen i månaden kl 11–15, om jag har möjlighet. Andra tider efter överenskommelse.</div>
-  <div><h3>Kontakt</h3>Mejl och telefon här<br>Instagram @ateljelindhall</div>
+  <div><h3>Kontakt</h3><a href="mailto:louice.pettersson@telia.com">louice.pettersson@telia.com</a><br><a href="tel:+46700221135">070-022 11 35</a><br><a href="https://www.instagram.com/ateljelindhall/">Instagram @ateljelindhall</a></div>
 </footer>
 
 <div id="arkhallare"><div class="skugga" onclick="stang()"></div><div class="ark" id="ark"></div></div>
@@ -182,7 +184,7 @@
       <p><strong>Jag vill köpa "${vad}"</strong><br><span style="color:var(--mjuk);font-size:16px">Skicka en rad så hör jag av mig om betalning (Swish).</span></p>${extra}
       <label>Namn</label><input required><label>Mejl eller telefon</label><input required>
       <label>Meddelande (valfritt)</label><textarea rows="3"></textarea>
-      <p><button class="knapp">Skicka förfrågan</button></p></form>`;
+      <p><button class="knapp">Skicka förfrågan</button></p><p class="gdpr">Ditt namn och din kontaktuppgift används bara för att svara på din förfrågan. De delas inte med någon annan.</p></form>`;
   }
   function visa(nr) {
     const v = VERK.find(x => x.nr === nr);
