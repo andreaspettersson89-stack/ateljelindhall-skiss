@@ -26,7 +26,7 @@ const VERK = [
 const BUTIK = [
   { typ: "kort",     titel: "Originalkort",           text: "Handmålade akvareller i kortformat. Varje kort är unikt. Olika storlekar.", bild: "bilder/22.jpg" },
   { typ: "kort",     titel: "Tryckta kort 13×10 cm",  text: "Mina motiv som kort, t.ex. för födelsedagshälsningar. Styck eller 5-pack.", bild: "bilder/10.jpg" },
-  { typ: "kalender", titel: "Kalender 2027",          text: "Väggkalender med mina akvareller.",              bild: "bilder/21.jpg" },
+  { typ: "kalender", titel: "Kalender 2027",          text: "Kalender med mina akvareller.",                  bild: "bilder/21.jpg" },
   { typ: "paket",    titel: "Julklappen",             text: "Kalender + 5 tryckta kort, inslaget och klart.", bild: "bilder/21.jpg" },
 ];
 
