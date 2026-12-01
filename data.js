@@ -22,12 +22,12 @@ const VERK = [
   { nr: 18, titel: "Kristallkrona",         bild: "bilder/18.jpg", storlek: "50×70", pris: 3700,  sald: false, tema: "Stad & människor" },
 ];
 
-// Kort, kalendrar och paket: påhittade exempel, Louice sätter innehåll och pris.
+// Kort, kalendrar och paket. Priser beslutade 1/12 (Andreas: "kör på dina förslag").
 const BUTIK = [
-  { typ: "kort",     titel: "Originalkort",           text: "Handmålade akvareller i kortformat, med kuvert. Varje kort är unikt. Olika storlekar.", bild: "bilder/22.jpg" },
-  { typ: "kort",     titel: "Tryckta kort 13×10 cm",  text: "Mina motiv som kort, t.ex. för födelsedagshälsningar. Styck eller 5-pack.", bild: "bilder/10.jpg" },
-  { typ: "kalender", titel: "Kalender 2027",          text: "Kalender med mina akvareller.",                  bild: "bilder/21.jpg" },
-  { typ: "paket",    titel: "Julklappen",             text: "Kalender + 5 tryckta kort, inslaget och klart.", bild: "bilder/21.jpg" },
+  { typ: "kort",     titel: "Originalkort",           text: "Handmålade akvareller i kortformat, med kuvert. Varje kort är unikt. Olika storlekar.", pris: "125–150 kr beroende på storlek", bild: "bilder/22.jpg" },
+  { typ: "kort",     titel: "Tryckta kort 13×10 cm",  text: "Mina motiv som kort, t.ex. för födelsedagshälsningar. Styck eller 5-pack.", pris: "35 kr/st · 5 för 150 kr", bild: "bilder/10.jpg" },
+  { typ: "kalender", titel: "Kalender 2027",          text: "Kalender med mina akvareller.", pris: "250 kr", bild: "bilder/21.jpg" },
+  { typ: "paket",    titel: "Julklappen",             text: "Kalender + 5 tryckta kort. Du sparar 25 kr.", pris: "375 kr", bild: "bilder/21.jpg" },
 ];
 
 const OM_MIG = [

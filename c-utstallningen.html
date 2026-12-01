@@ -134,7 +134,7 @@
     </section>`).join("");
 
   document.getElementById("varor").innerHTML = BUTIK.map((b, i) => `
-    <div class="vara"><img src="${b.bild}" alt=""><div class="in"><h3>${b.titel}</h3><p>${b.text}</p><p><strong>Pris: — kr</strong></p>
+    <div class="vara"><img src="${b.bild}" alt=""><div class="in"><h3>${b.titel}</h3><p>${b.text}</p><p><strong>${b.pris || "Pris: — kr"}</strong></p>
       <button class="knapp kant" data-k="b${i}" onclick="vaxla('b${i}','${b.titel}','${b.bild}',0)">Lägg i förfrågan</button></div></div>`).join("");
   document.getElementById("omtext").innerHTML = OM_MIG.map(p => `<p>${p}</p>`).join("");
 
