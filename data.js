@@ -24,8 +24,8 @@ const VERK = [
 
 // Kort, kalendrar och paket. Priser beslutade 1/12 (Andreas: "kör på dina förslag").
 const BUTIK = [
-  { typ: "kort",     titel: "Originalkort",           text: "Handmålade akvareller i kortformat, med kuvert. Varje kort är unikt. Olika storlekar.", pris: "125–150 kr beroende på storlek", bild: "bilder/22.jpg" },
-  { typ: "kort",     titel: "Tryckta kort 13×10 cm",  text: "Mina motiv som kort, t.ex. för födelsedagshälsningar. Styck eller 5-pack.", pris: "35 kr/st · 5 för 150 kr", bild: "bilder/10.jpg" },
+  { typ: "kort",     titel: "Originalkort",           text: "Handmålade akvareller i kortformat, med kuvert. Varje kort är unikt.", pris: "125 kr", bild: "bilder/22.jpg" },
+  { typ: "kort",     titel: "Tryckta kort 13×10 cm",  text: "Mina motiv som tryckta kort, t.ex. för födelsedagshälsningar. Enklare kuvert ingår.", pris: "35 kr/st · 5 för 150 kr", bild: "bilder/10.jpg" },
   { typ: "kalender", titel: "Kalender 2027",          text: "Kalender med mina akvareller.", pris: "250 kr", bild: "bilder/21.jpg" },
   { typ: "paket",    titel: "Julklappen",             text: "Kalender + 5 tryckta kort. Du sparar 25 kr.", pris: "375 kr", bild: "bilder/21.jpg" },
 ];
@@ -40,8 +40,9 @@ const OM_MIG = [
 // små +450, mellan +550, stora +650. Andra mått = offert (saknas i listan → "offert").
 const RAM = { "30×30": 450, "30×40": 450, "40×40": 550, "40×50": 550, "50×40": 550, "50×50": 650, "50×60": 650, "50×70": 650 };
 
-// Frakt inom Sverige. null = Louice har inte satt pris än.
-const FRAKT = { tavla: null, kort: null };
+// Frakt inom Sverige. Uppskattning 1/12 (hurbra.se 15/11: 1 kg 73–105 kr) + förpackning.
+// Gäller tills Louice provat en riktig försändelse.
+const FRAKT = { tavla: 150, kort: 75 };
 
 const kr = (n) => n.toLocaleString("sv-SE") + " kr";
 
