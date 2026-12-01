@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Uppslag A – Vita väggen · Ateljé Lindhäll</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root { --ink:#262626; --mjuk:#6f6f6f; --linje:#e6e3de; --vagg:#ffffff; --golv:#f7f5f1; --accent:#3d5a6c; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:Inter, system-ui, sans-serif; color:var(--ink); background:var(--vagg); font-size:17px; line-height:1.6; }
+  .skiss { background:#fff6d9; color:#5a4a1a; font-size:14px; text-align:center; padding:8px 12px; }
+  .skiss a { color:inherit; }
+  header { display:flex; justify-content:space-between; align-items:center; padding:28px 6vw; position:sticky; top:0; background:rgba(255,255,255,.96); z-index:5; border-bottom:1px solid var(--linje); }
+  .logga { font-family:"Cormorant Garamond", serif; font-size:28px; font-weight:600; letter-spacing:.02em; text-decoration:none; color:var(--ink); }
+  nav a { margin-left:26px; color:var(--ink); text-decoration:none; font-size:15px; }
+  nav a:hover { color:var(--accent); }
+  .intro { padding:80px 6vw 40px; max-width:900px; }
+  .intro h1 { font-family:"Cormorant Garamond", serif; font-weight:500; font-size:clamp(40px,6vw,68px); line-height:1.05; margin:0 0 18px; }
+  .intro p { color:var(--mjuk); font-size:19px; max-width:620px; }
+  section { padding:40px 6vw 70px; scroll-margin-top:90px; }
+  h2 { font-family:"Cormorant Garamond", serif; font-weight:500; font-size:40px; margin:0 0 8px; }
+  .under { color:var(--mjuk); margin:0 0 26px; }
+  .filter { display:flex; gap:10px; margin-bottom:30px; flex-wrap:wrap; }
+  .filter button { font:inherit; font-size:15px; padding:9px 18px; border-radius:999px; border:1px solid var(--linje); background:#fff; cursor:pointer; min-height:44px; }
+  .filter button.aktiv { background:var(--ink); color:#fff; border-color:var(--ink); }
+  .vagg { columns:3 280px; column-gap:34px; }
+  .verk { break-inside:avoid; margin:0 0 40px; cursor:pointer; }
+  .verk img { width:100%; display:block; box-shadow:0 1px 2px rgba(0,0,0,.08), 0 10px 28px rgba(0,0,0,.10); transition:transform .25s; }
+  .verk:hover img { transform:translateY(-3px); }
+  .verk .rad { display:flex; justify-content:space-between; margin-top:14px; font-size:15px; }
+  .verk .titel { font-family:"Cormorant Garamond", serif; font-size:22px; }
+  .verk .pris { color:var(--mjuk); }
+  .verk.sald .pris { color:#9b4a3c; }
+  .butik { background:var(--golv); }
+  .butikrad { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:26px; }
+  .vara { background:#fff; padding:18px; border-radius:6px; }
+  .vara img { width:100%; aspect-ratio:4/3; object-fit:cover; border-radius:3px; }
+  .vara h3 { font-family:"Cormorant Garamond", serif; font-weight:500; font-size:24px; margin:12px 0 4px; }
+  .vara p { margin:0 0 12px; color:var(--mjuk); font-size:15px; }
+  .etikett { display:inline-block; font-size:12px; letter-spacing:.08em; text-transform:uppercase; padding:3px 10px; border-radius:999px; background:#e7eef2; color:var(--accent); }
+  .knapp { font:inherit; font-size:15px; background:var(--ink); color:#fff; border:0; padding:12px 22px; border-radius:999px; cursor:pointer; min-height:44px; }
+  .knapp.ljus { background:#fff; color:var(--ink); border:1px solid var(--ink); }
+  .insta { display:grid; grid-template-columns:repeat(auto-fit,minmax(160px,1fr)); gap:10px; }
+  .insta img { width:100%; aspect-ratio:1; object-fit:cover; display:block; }
+  .exempel { font-size:13px; color:var(--mjuk); margin-top:10px; font-style:italic; }
+  .om { display:grid; grid-template-columns:minmax(200px,320px) 1fr; gap:50px; align-items:start; }
+  .om img { width:100%; border-radius:4px; }
+  .hitta { display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:30px; border-top:1px solid var(--linje); padding-top:30px; }
+  .hitta h3 { font-family:"Cormorant Garamond", serif; font-size:24px; font-weight:500; margin:0 0 6px; }
+  footer { padding:30px 6vw; color:var(--mjuk); font-size:14px; border-top:1px solid var(--linje); }
+  /* Stor visning */
+  .ruta { position:fixed; inset:0; background:rgba(250,249,247,.98); display:none; z-index:20; overflow:auto; }
+  .ruta.oppen { display:block; }
+  .ruta .inne { display:grid; grid-template-columns:1.4fr 1fr; gap:50px; padding:60px 6vw; max-width:1300px; margin:auto; align-items:start; }
+  .ruta img { width:100%; box-shadow:0 12px 40px rgba(0,0,0,.15); }
+  .ruta h2 { font-size:48px; }
+  .stang { position:fixed; top:18px; right:24px; font-size:34px; background:none; border:0; cursor:pointer; z-index:21; }
+  form label { display:block; font-size:14px; margin:14px 0 4px; color:var(--mjuk); }
+  form input, form textarea { width:100%; font:inherit; padding:11px 12px; border:1px solid var(--linje); border-radius:6px; background:#fff; }
+  .tack { background:#eef4ee; padding:16px; border-radius:6px; }
+  @media (max-width:760px) {
+    nav { display:none; }
+    .om, .ruta .inne { grid-template-columns:1fr; gap:24px; }
+    .ruta .inne { padding:60px 20px; }
+  }
+</style>
+</head>
+<body>
+<div class="skiss">Skiss – uppslag A "Vita väggen". Inget skickas. Priserna är dagens. <a href="index.html">← Alla uppslag</a></div>
+
+<header>
+  <a class="logga" href="#">Ateljé Lindhäll</a>
+  <nav><a href="#galleri">Galleri</a><a href="#butik">Kort &amp; kalendrar</a><a href="#aktuellt">Aktuellt</a><a href="#om">Om mig</a><a href="#hitta">Hitta hit</a></nav>
+</header>
+
+<div class="intro">
+  <h1>Akvareller av<br>Louice Pettersson</h1>
+  <p>Landskap, djur, natur och stadsliv – målade i ateljén i en gammal bilverkstad i Runtuna, utanför Nyköping.</p>
+</div>
+
+<section id="galleri">
+  <h2>Galleri</h2>
+  <p class="under">Klicka på en tavla för att se den större och skicka en förfrågan.</p>
+  <div class="filter">
+    <button class="aktiv" data-f="salu">Till salu</button>
+    <button data-f="alla">Alla</button>
+    <button data-f="sald">Sålda</button>
+  </div>
+  <div class="vagg" id="vagg"></div>
+</section>
+
+<section id="butik" class="butik">
+  <h2>Kort &amp; kalendrar</h2>
+  <p class="under">Motiv från tavlorna att skicka eller ge bort. <em>Exempel – Louice fyller i vad som finns och priserna.</em></p>
+  <div class="butikrad" id="butikrad"></div>
+</section>
+
+<section id="aktuellt">
+  <h2>Aktuellt</h2>
+  <p class="under">Senaste nytt från ateljén, direkt från Instagram <strong>@ateljelindhall</strong>.</p>
+  <div class="insta">
+    <img src="bilder/21.jpg" alt=""><img src="bilder/19.jpg" alt=""><img src="bilder/22.jpg" alt=""><img src="bilder/16.jpg" alt=""><img src="bilder/04.jpg" alt=""><img src="bilder/10.jpg" alt="">
+  </div>
+  <p class="exempel">Exempel. På riktiga sidan visas Louices senaste Instagraminlägg här automatiskt.</p>
+</section>
+
+<section id="om">
+  <div class="om">
+    <img src="bilder/20.jpg" alt="Louice Pettersson">
+    <div>
+      <h2>Om mig</h2>
+      <div id="omtext"></div>
+    </div>
+  </div>
+</section>
+
+<section id="hitta">
+  <div class="hitta">
+    <div><h3>Öppen ateljé</h3><p>Sista söndagen i månaden kl 11–15, om jag har möjlighet. Andra tider – hör av dig så bestämmer vi.</p></div>
+    <div><h3>Hitta hit</h3><p>Ateljé Lindhäll, Runtuna<br>15 km från Nyköping, utmed väg 223.</p></div>
+    <div><h3>Kontakt</h3><p>Mejl och telefon här.<br>Instagram @ateljelindhall</p></div>
+  </div>
+</section>
+
+<footer>© Ateljé Lindhäll · Louice Pettersson</footer>
+
+<div class="ruta" id="ruta"><button class="stang" onclick="stang()" aria-label="Stäng">×</button><div class="inne" id="rutainne"></div></div>
+
+<script src="data.js"></script>
+<script>
+  let filter = "salu";
+  function rita() {
+    const lista = VERK.filter(v => filter === "alla" || (filter === "sald" ? v.sald : !v.sald));
+    document.getElementById("vagg").innerHTML = lista.map(v => `
+      <div class="verk ${v.sald ? "sald" : ""}" onclick="visa(${v.nr})">
+        <img src="${v.bild}" alt="${v.titel}" loading="lazy">
+        <div class="rad"><span class="titel">${v.titel}</span><span class="pris">${v.sald ? "Såld" : kr(v.pris)}</span></div>
+        <div style="color:var(--mjuk);font-size:14px">Akvarell · ${v.storlek} cm</div>
+      </div>`).join("");
+  }
+  document.querySelectorAll(".filter button").forEach(b => b.onclick = () => {
+    document.querySelectorAll(".filter button").forEach(x => x.classList.remove("aktiv"));
+    b.classList.add("aktiv"); filter = b.dataset.f; rita();
+  });
+  function visa(nr) {
+    const v = VERK.find(x => x.nr === nr);
+    document.getElementById("rutainne").innerHTML = `
+      <img src="${v.bild}" alt="${v.titel}">
+      <div>
+        <h2>${v.titel}</h2>
+        <p style="color:var(--mjuk)">Akvarell · ${v.storlek} cm</p>
+        <p style="font-size:24px;margin:18px 0">${v.sald ? "Såld" : kr(v.pris)}</p>
+        ${v.sald ? `<p>Den här tavlan är såld. Vill du ha något liknande? Hör av dig – jag tar gärna beställningar.</p>` : `
+        <form onsubmit="skissSkicka(event,this)">
+          <p><strong>Jag vill köpa "${v.titel}"</strong><br><span style="color:var(--mjuk);font-size:15px">Skicka en förfrågan så hör jag av mig om betalning och hämtning eller frakt.</span></p>
+          <label>Namn</label><input required>
+          <label>Mejl eller telefon</label><input required>
+          <label>Meddelande (valfritt)</label><textarea rows="3"></textarea>
+          <p><button class="knapp">Skicka förfrågan</button></p>
+        </form>`}
+      </div>`;
+    document.getElementById("ruta").classList.add("oppen");
+  }
+  function stang() { document.getElementById("ruta").classList.remove("oppen"); }
+  document.addEventListener("keydown", e => { if (e.key === "Escape") stang(); });
+  document.getElementById("butikrad").innerHTML = BUTIK.map(b => `
+    <div class="vara"><img src="${b.bild}" alt=""><span class="etikett">${b.typ}</span>
+      <h3>${b.titel}</h3><p>${b.text}</p><p><strong>Pris: — kr</strong></p>
+      <button class="knapp ljus" onclick="alert('I skissen: samma förfrågan som för tavlorna.')">Jag vill köpa</button></div>`).join("");
+  document.getElementById("omtext").innerHTML = OM_MIG.map(p => `<p>${p}</p>`).join("");
+  rita();
+</script>
+</body>
+</html>

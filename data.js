@@ -1,0 +1,44 @@
+// Skissdata: tavlorna som de står på ateljelindhall.com/galleri (1/12 2026).
+// Priserna är dagens priser, inga nya är bestämda.
+const VERK = [
+  { nr: 1,  titel: "Balans",                bild: "bilder/01.jpg", storlek: "40×40", pris: 1800, sald: false, tema: "Stad & människor" },
+  { nr: 2,  titel: "Härliga Hugo",          bild: "bilder/02.jpg", storlek: "30×40", pris: 1500, sald: false, tema: "Djur & natur" },
+  { nr: 3,  titel: "Byggarbetsplats",       bild: "bilder/03.jpg", storlek: "50×60", pris: 2900, sald: true,  tema: "Stad & människor" },
+  { nr: 4,  titel: "Med sikte på kottarna", bild: "bilder/04.jpg", storlek: "40×50", pris: 2200, sald: false, tema: "Djur & natur" },
+  { nr: 5,  titel: "Staden",                bild: "bilder/05.jpg", storlek: "40×50", pris: 2200, sald: false, tema: "Stad & människor" },
+  { nr: 6,  titel: "7:ans spårvagn",        bild: "bilder/06.jpg", storlek: "40×50", pris: 2200, sald: false, tema: "Stad & människor" },
+  { nr: 7,  titel: "Stor humla",            bild: "bilder/07.jpg", storlek: "50×40", pris: 1900, sald: false, tema: "Djur & natur" },
+  { nr: 8,  titel: "Stugbyn",               bild: "bilder/08.jpg", storlek: "50×70", pris: 2900, sald: false, tema: "Landskap & ljus" },
+  { nr: 9,  titel: "Skymning",              bild: "bilder/09.jpg", storlek: "50×70", pris: 3200, sald: true,  tema: "Landskap & ljus" },
+  { nr: 10, titel: "Prästkrage",            bild: "bilder/10.jpg", storlek: "30×30", pris: 900,  sald: false, tema: "Djur & natur" },
+  { nr: 11, titel: "Solnedgång",            bild: "bilder/11.jpg", storlek: "40×50", pris: 2200, sald: false, tema: "Landskap & ljus" },
+  { nr: 12, titel: "Kallt landskap",        bild: "bilder/12.jpg", storlek: "50×70", pris: 2900, sald: false, tema: "Landskap & ljus" },
+  { nr: 13, titel: "Färgglatt",             bild: "bilder/13.jpg", storlek: "40×50", pris: 2200, sald: true,  tema: "Stad & människor" },
+  { nr: 14, titel: "Hand i hand",           bild: "bilder/14.jpg", storlek: "50×40", pris: 2200, sald: false, tema: "Stad & människor" },
+  { nr: 15, titel: "Vänner",                bild: "bilder/15.jpg", storlek: "50×40", pris: 2200, sald: true,  tema: "Landskap & ljus" },
+  { nr: 16, titel: "Skogens guld",          bild: "bilder/16.jpg", storlek: "40×40", pris: 1800, sald: false, tema: "Djur & natur" },
+  { nr: 17, titel: "Trandans",              bild: "bilder/17.jpg", storlek: "30×30", pris: 900,  sald: true,  tema: "Djur & natur" },
+  { nr: 18, titel: "Kristallkrona",         bild: "bilder/18.jpg", storlek: "50×70", pris: 2900, sald: false, tema: "Stad & människor" },
+];
+
+// Kort, kalendrar och paket: påhittade exempel, Louice sätter innehåll och pris.
+const BUTIK = [
+  { typ: "kort",     titel: "Konstkort med kuvert",   text: "Dina motiv som kort. Välj fritt bland motiven.", bild: "bilder/22.jpg" },
+  { typ: "kalender", titel: "Kalender 2027",          text: "Tolv akvareller, en för varje månad.",           bild: "bilder/21.jpg" },
+  { typ: "paket",    titel: "Kortpaket – 5 valfria",  text: "Fem kort till lägre styckpris.",                 bild: "bilder/10.jpg" },
+  { typ: "paket",    titel: "Julklappen",             text: "Kalender + 3 kort, inslaget och klart.",         bild: "bilder/21.jpg" },
+];
+
+const OM_MIG = [
+  "Jag heter Louice Pettersson och bor i Runtuna, 15 km från Nyköping utmed väg 223. Där har jag min Ateljé Lindhäll i en f.d. bilverkstad.",
+  "Jag har alltid varit intresserad av att teckna och måla och fastnade för akvarellen efter min första akvarellkurs år 2007. När man målar akvarell får man måla på akvarellens villkor. Det gäller att ta vara på det som händer på pappret. Jag tycker om att prova olika motiv och färgskalor.",
+  "Inom akvarellmåleriet är jag huvudsakligen självlärd men har gått kurser hos olika konstnärer för att utveckla mitt måleri och få inspiration.",
+];
+
+const kr = (n) => n.toLocaleString("sv-SE") + " kr";
+
+// Förfrågan: i skissen skickas ingenting.
+function skissSkicka(e, el) {
+  e.preventDefault();
+  el.innerHTML = '<p class="tack"><strong>Tack!</strong><br>I skissen skickas ingenting. På den riktiga sidan kommer förfrågan till Louices mejl, och hon svarar och bestämmer betalning (Swish eller vid hämtning) och frakt.</p>';
+}
