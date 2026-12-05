@@ -28,8 +28,8 @@ const VERK = [
   { nr: 21, titel: "Rött fönster", ny: true,          bild: "bilder/25.jpg", storlek: "40×50", pris: 2500,  sald: false, tema: "Stad & människor", teknik: "Akvarell/collage" },
   // Nya 5/12 kväll (farmor via sms): 2200 kr + 30 % = 2800 kr.
   { nr: 22, titel: "Hästen", ny: true,                bild: "bilder/26.jpg", storlek: "40×50", pris: 2800,  sald: false, tema: "Djur & natur" },
-  { nr: 23, titel: "Tågperrong", ny: true,            bild: "bilder/27.jpg", storlek: "40×50", pris: 2800,  sald: false, tema: "Stad & människor" },
-  { nr: 24, titel: "Nyköpingshus", ny: true,          bild: "bilder/28.jpg", storlek: "40×50", pris: 2800,  sald: false, tema: "Landskap & ljus" },
+  { nr: 23, titel: "Tågperrong", ny: true,            bild: "bilder/27.jpg", storlek: "50×40", pris: 2800,  sald: false, tema: "Stad & människor" },
+  { nr: 24, titel: "Nyköpingshus", ny: true,          bild: "bilder/28.jpg", storlek: "50×40", pris: 2800,  sald: false, tema: "Landskap & ljus" },
 ];
 
 // Originalkort och kalender. Tryckta kort och julklappspaketet borttagna 5/12 (Andreas).
