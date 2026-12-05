@@ -20,12 +20,16 @@ const VERK = [
   { nr: 16, titel: "Skogens guld",          bild: "bilder/16.jpg", storlek: "40×40", pris: 2300,  sald: false, tema: "Djur & natur" },
   { nr: 17, titel: "Trandans",              bild: "bilder/17.jpg", storlek: "30×30", pris: 900,  sald: true,  tema: "Djur & natur" },
   { nr: 18, titel: "Kristallkrona",         bild: "bilder/18.jpg", storlek: "50×70", pris: 3700,  sald: false, tema: "Stad & människor" },
-  // Nya 5/12 (farmor via sms). Fönstertavlorna: 2800 kr/st tills vidare (Andreas 5/12, samma som andra 40×50). Farmors sms "1900 kr/st plus 30 procent. Kr 3500" var oklart.
+  // Nya 5/12 (farmor via sms). Fönstertavlorna 2500 kr/st (farmor rättade 5/12 kväll).
 // 7:ans spårvagn såld (Andreas 5/12).
   // Titlarna tolkade efter fönstrets färg: röd tavla med svart fönster = Svart fönster. Inte bekräftat.
   { nr: 19, titel: "Paret", ny: true,                 bild: "bilder/23.jpg", storlek: "40×50", pris: 2800,  sald: false, tema: "Stad & människor" },
-  { nr: 20, titel: "Svart fönster", ny: true,         bild: "bilder/24.jpg", storlek: "40×50", pris: 2800,  sald: false, tema: "Stad & människor", teknik: "Akvarell/collage" },
-  { nr: 21, titel: "Rött fönster", ny: true,          bild: "bilder/25.jpg", storlek: "40×50", pris: 2800,  sald: false, tema: "Stad & människor", teknik: "Akvarell/collage" },
+  { nr: 20, titel: "Svart fönster", ny: true,         bild: "bilder/24.jpg", storlek: "40×50", pris: 2500,  sald: false, tema: "Stad & människor", teknik: "Akvarell/collage" },
+  { nr: 21, titel: "Rött fönster", ny: true,          bild: "bilder/25.jpg", storlek: "40×50", pris: 2500,  sald: false, tema: "Stad & människor", teknik: "Akvarell/collage" },
+  // Nya 5/12 kväll (farmor via sms): 2200 kr + 30 % = 2800 kr.
+  { nr: 22, titel: "Hästen", ny: true,                bild: "bilder/26.jpg", storlek: "40×50", pris: 2800,  sald: false, tema: "Djur & natur" },
+  { nr: 23, titel: "Tågperrong", ny: true,            bild: "bilder/27.jpg", storlek: "40×50", pris: 2800,  sald: false, tema: "Stad & människor" },
+  { nr: 24, titel: "Nyköpingshus", ny: true,          bild: "bilder/28.jpg", storlek: "40×50", pris: 2800,  sald: false, tema: "Landskap & ljus" },
 ];
 
 // Originalkort och kalender. Tryckta kort och julklappspaketet borttagna 5/12 (Andreas).
