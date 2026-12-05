@@ -27,7 +27,7 @@
   .besok .etikett { font-size:13px; letter-spacing:.1em; text-transform:uppercase; color:var(--mjuk); }
   section { padding:70px 6vw 20px; }
   .berattelse { display:grid; grid-template-columns:minmax(180px,280px) 1fr; gap:46px; align-items:center; max-width:1100px; }
-  .berattelse img { width:100%; border-radius:50% 50% 22px 22px; }
+  .berattelse img { width:100%; aspect-ratio:3/4; object-fit:cover; object-position:62% 30%; border-radius:50% 50% 22px 22px; }
   .berattelse h2 { font-size:40px; margin:0 0 12px; }
   .tema h2 { font-size:32px; margin:0 0 4px; }
   .tema .under { color:var(--mjuk); margin:0 0 18px; }
@@ -38,17 +38,20 @@
   .tavla h3 { font-size:20px; margin:12px 0 2px; }
   .tavla .info { color:var(--mjuk); font-size:15px; display:flex; justify-content:space-between; }
   .tavla .sald { color:var(--terra); font-weight:600; }
+  .tavla .ny { font-family:inherit; font-size:11px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; background:var(--terra); color:#fff; padding:2px 8px; border-radius:999px; vertical-align:middle; }
   .butik { background:#ece2d1; margin-top:60px; padding-bottom:70px; }
   .butik h2 { font-size:40px; margin:0 0 6px; }
   .varor { display:grid; grid-template-columns:repeat(auto-fit,minmax(230px,1fr)); gap:22px; margin-top:24px; }
   .vara { background:var(--kort); border-radius:18px; overflow:hidden; display:flex; flex-direction:column; }
-  .vara img { width:100%; height:170px; object-fit:cover; display:block; }
+  .vara img { width:100%; height:240px; object-fit:cover; object-position:center 35%; display:block; }
   .vara .in { padding:16px 18px 20px; flex:1; display:flex; flex-direction:column; }
   .vara .pris { margin:auto 0 12px; padding-top:6px; font-family:Fraunces, serif; font-weight:600; font-size:22px; color:var(--ink); }
   .vara .knapp, .vara .pill { align-self:flex-start; }
   .vara h3 { font-size:22px; margin:0 0 4px; }
   .vara p { margin:0 0 12px; color:var(--mjuk); font-size:16px; }
   .vara.paket { outline:3px solid var(--salvia); }
+  .kortrad { display:flex; gap:12px; overflow-x:auto; scroll-snap-type:x mandatory; padding-bottom:8px; }
+  .kortrad img { height:220px; aspect-ratio:3/4; object-fit:cover; border-radius:8px; scroll-snap-align:start; box-shadow:0 2px 8px rgba(0,0,0,.12); }
   .pill { display:inline-block; font-size:12px; font-weight:600; letter-spacing:.08em; text-transform:uppercase; padding:3px 11px; border-radius:999px; background:#e3e8dc; color:#4c5a40; margin-bottom:8px; }
   .insta { display:grid; grid-template-columns:repeat(3,1fr); gap:8px; max-width:720px; }
   .insta img { width:100%; aspect-ratio:1; object-fit:cover; border-radius:10px; }
@@ -102,7 +105,7 @@
 
 <section>
   <div class="berattelse">
-    <img src="bilder/20.jpg" alt="Louice Pettersson">
+    <img src="bilder/portratt.jpg" alt="Louice Pettersson i ateljén">
     <div><h2>Att måla på akvarellens villkor</h2><div id="omtext"></div></div>
   </div>
 </section>
@@ -112,8 +115,11 @@
 
 <section class="butik" id="butik">
   <h2>Kort &amp; kalender</h2>
-  <p style="color:var(--mjuk);margin:0">Handmålade originalkort och kalendern. <em>Bilderna är exempel – foton på de riktiga korten och kalendern kommer.</em></p>
+  <p style="color:var(--mjuk);margin:0">Handmålade originalkort och almanackan för 2027.</p>
   <div class="varor" id="varor"></div>
+  <h3 style="font-size:24px;margin:34px 0 4px">Några av originalkorten</h3>
+  <p style="color:var(--mjuk);margin:0 0 14px">Varje kort är unikt. Svep i sidled.</p>
+  <div class="kortrad" id="kortrad"></div>
 </section>
 
 <section>
@@ -149,9 +155,9 @@
   ];
   document.getElementById("teman").innerHTML = teman.map(([t, u]) => `
     <section class="tema"><h2>${t}</h2><p class="under">${u} Svep i sidled.</p>
-      <div class="rad">${VERK.filter(v => v.tema === t).sort((a,b) => a.sald - b.sald).map(v => `
+      <div class="rad">${VERK.filter(v => v.tema === t).sort((a,b) => (a.sald - b.sald) || ((b.ny ? 1 : 0) - (a.ny ? 1 : 0))).map(v => `
         <div class="tavla" onclick="visa(${v.nr})"><img src="${v.bild}" alt="${v.titel}" loading="lazy">
-          <h3>${v.titel}</h3><div class="info"><span>${v.storlek} cm</span>${v.sald ? '<span class="sald">Såld</span>' : `<span>från ${kr(v.pris)}</span>`}</div></div>`).join("")}
+          <h3>${v.titel}${v.ny ? ' <span class="ny">Ny</span>' : ""}</h3><div class="info"><span>${v.storlek} cm</span>${v.sald ? '<span class="sald">Såld</span>' : `<span>${v.pris ? "från " + kr(v.pris) : "pris kommer"}</span>`}</div></div>`).join("")}
       </div></section>`).join("");
 
   document.getElementById("varor").innerHTML = BUTIK.map(b => `
@@ -159,11 +165,13 @@
       <div class="in"><span class="pill">${b.typ === "paket" ? "Paket" : b.typ}</span><h3>${b.titel}</h3><p>${b.text}</p>
       <p class="pris">${b.pris || "Pris: — kr"}</p><button class="knapp" onclick="visaVara('${b.titel}')">Jag vill köpa</button></div></div>`).join("");
 
+  document.getElementById("kortrad").innerHTML = KORT.map(b => `<img src="${b}" alt="Originalkort" loading="lazy">`).join("");
+
   function ramval(v) {
     const t = RAM[v.storlek];
     return `<div class="ramval">
-      <label class="val"><input type="radio" name="ram" value="utan" checked onchange="kollaFrakt(this.form)"> <span><strong>Utan ram</strong><br><small>I passepartout med syrafri bakskiva. Klar att sätta direkt i en ram.</small></span><b>${kr(v.pris)}</b></label>
-      <label class="val"><input type="radio" name="ram" value="med" onchange="kollaFrakt(this.form)"> <span><strong>Med ram</strong><br><small>Inramad med glas, passepartout och syrafri bakskiva. Klar att hänga.</small></span>${t ? `<b>${kr(v.pris + t)}</b>` : `<b class="vantar">offert</b>`}</label>
+      <label class="val"><input type="radio" name="ram" value="utan" checked onchange="kollaFrakt(this.form)"> <span><strong>Utan ram</strong><br><small>I passepartout med syrafri bakskiva. Klar att sätta direkt i en ram.</small></span>${prisEller(v.pris)}</label>
+      <label class="val"><input type="radio" name="ram" value="med" onchange="kollaFrakt(this.form)"> <span><strong>Med ram</strong><br><small>Inramad med glas, passepartout och syrafri bakskiva. Klar att hänga.</small></span>${!v.pris ? `<b class="vantar">pris kommer</b>` : t ? `<b>${kr(v.pris + t)}</b>` : `<b class="vantar">offert</b>`}</label>
     </div><p class="bra">Syrafritt material skyddar akvarellen, så att papperet inte gulnar med åren.</p>`;
   }
   const prisEller = (n) => n ? `<b>${kr(n)}</b>` : `<b class="vantar">pris kommer</b>`;
@@ -192,7 +200,7 @@
     const v = VERK.find(x => x.nr === nr);
     document.getElementById("ark").innerHTML = `<button class="stang" onclick="stang()" aria-label="Stäng">×</button>
       <div class="inne"><img src="${v.bild}" alt="${v.titel}"><div>
-        <h2>${v.titel}</h2><p style="color:var(--mjuk)">Akvarell · ${v.storlek} cm · ${v.tema}${v.sald ? "" : `<br>Passar i en ram ${v.storlek} cm`}</p>
+        <h2>${v.titel}</h2><p style="color:var(--mjuk)">${v.teknik || "Akvarell"} · ${v.storlek} cm · ${v.tema}${v.sald ? "" : `<br>Passar i en ram ${v.storlek} cm`}</p>
         ${v.sald ? '<p style="font-family:Fraunces,serif;font-size:28px;margin:10px 0">Såld</p><p>Den här har hittat ett hem. Vill du ha något liknande? Jag tar gärna beställningar – hör av dig.</p>' : formular(v.titel, '<p class="steg">Med eller utan ram?</p>' + ramval(v) + leveransval(true))}
       </div></div>`;
     document.getElementById("arkhallare").classList.add("oppen");

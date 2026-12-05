@@ -20,13 +20,21 @@ const VERK = [
   { nr: 16, titel: "Skogens guld",          bild: "bilder/16.jpg", storlek: "40×40", pris: 2300,  sald: false, tema: "Djur & natur" },
   { nr: 17, titel: "Trandans",              bild: "bilder/17.jpg", storlek: "30×30", pris: 900,  sald: true,  tema: "Djur & natur" },
   { nr: 18, titel: "Kristallkrona",         bild: "bilder/18.jpg", storlek: "50×70", pris: 3700,  sald: false, tema: "Stad & människor" },
+  // Nya 5/12 (farmor via sms). Fönstertavlorna: priset oklart ("1900 kr/st plus 30 procent. Kr 3500"), pris: null = "pris kommer".
+  // Titlarna tolkade efter fönstrets färg: röd tavla med svart fönster = Svart fönster. Inte bekräftat.
+  { nr: 19, titel: "Paret", ny: true,                 bild: "bilder/23.jpg", storlek: "40×50", pris: 2800,  sald: false, tema: "Stad & människor" },
+  { nr: 20, titel: "Svart fönster", ny: true,         bild: "bilder/24.jpg", storlek: "40×50", pris: null,  sald: false, tema: "Stad & människor", teknik: "Akvarell/collage" },
+  { nr: 21, titel: "Rött fönster", ny: true,          bild: "bilder/25.jpg", storlek: "40×50", pris: null,  sald: false, tema: "Stad & människor", teknik: "Akvarell/collage" },
 ];
 
 // Originalkort och kalender. Tryckta kort och julklappspaketet borttagna 5/12 (Andreas).
 const BUTIK = [
-  { typ: "kort",     titel: "Originalkort",           text: "Handmålade akvareller i kortformat, med kuvert. Varje kort är unikt.", pris: "125 kr", bild: "bilder/22.jpg" },
-  { typ: "kalender", titel: "Kalender 2027",          text: "Kalender med mina akvareller.", pris: "250 kr", bild: "bilder/21.jpg" },
+  { typ: "kort",     titel: "Originalkort",           text: "Handmålade akvareller i kortformat, med kuvert. Varje kort är unikt – se några exempel nedan.", pris: "125 kr", bild: "bilder/kort/k03.jpg" },
+  { typ: "kalender", titel: "Almanacka 2027",         text: "Väggalmanacka med mina akvareller.", pris: "250 kr", bild: "bilder/kalender.jpg" },
 ];
+
+// Exempel på originalkort (farmors foton 5/12). Varje kort är unikt, så de som visas kan vara sålda.
+const KORT = ["k01","k02","k03","k04","k05","k06","k07","k08","k09","k10","k11","k12"].map(k => "bilder/kort/" + k + ".jpg");
 
 const OM_MIG = [
   "Jag heter Louice Pettersson och bor i Runtuna, 15 km från Nyköping utmed väg 223. Där har jag min Ateljé Lindhäll i en f.d. bilverkstad.",
@@ -42,7 +50,7 @@ const RAM = { "30×30": 450, "30×40": 450, "40×40": 550, "40×50": 550, "50×4
 // Gäller tills Louice provat en riktig försändelse.
 const FRAKT = { tavla: 150, kort: 75 };
 
-const kr = (n) => n.toLocaleString("sv-SE") + " kr";
+const kr = (n) => n == null ? "pris kommer" : n.toLocaleString("sv-SE") + " kr";
 
 // Förfrågan: i skissen skickas ingenting.
 function skissSkicka(e, el) {
