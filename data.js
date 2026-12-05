@@ -7,7 +7,7 @@ const VERK = [
   { nr: 3,  titel: "Byggarbetsplats",       bild: "bilder/03.jpg", storlek: "50×60", pris: 2900, sald: true,  tema: "Stad & människor" },
   { nr: 4,  titel: "Med sikte på kottarna", bild: "bilder/04.jpg", storlek: "40×50", pris: 2800,  sald: false, tema: "Djur & natur" },
   { nr: 5,  titel: "Staden",                bild: "bilder/05.jpg", storlek: "40×50", pris: 2800,  sald: false, tema: "Stad & människor" },
-  { nr: 6,  titel: "7:ans spårvagn",        bild: "bilder/06.jpg", storlek: "40×50", pris: 2800,  sald: false, tema: "Stad & människor" },
+  { nr: 6,  titel: "7:ans spårvagn",        bild: "bilder/06.jpg", storlek: "40×50", pris: 2800,  sald: true,  tema: "Stad & människor" },
   { nr: 7,  titel: "Stor humla",            bild: "bilder/07.jpg", storlek: "50×40", pris: 2800,  sald: false, tema: "Djur & natur" },
   { nr: 8,  titel: "Stugbyn",               bild: "bilder/08.jpg", storlek: "50×70", pris: 3700,  sald: false, tema: "Landskap & ljus" },
   { nr: 9,  titel: "Skymning",              bild: "bilder/09.jpg", storlek: "50×70", pris: 3200, sald: true,  tema: "Landskap & ljus" },
@@ -20,11 +20,12 @@ const VERK = [
   { nr: 16, titel: "Skogens guld",          bild: "bilder/16.jpg", storlek: "40×40", pris: 2300,  sald: false, tema: "Djur & natur" },
   { nr: 17, titel: "Trandans",              bild: "bilder/17.jpg", storlek: "30×30", pris: 900,  sald: true,  tema: "Djur & natur" },
   { nr: 18, titel: "Kristallkrona",         bild: "bilder/18.jpg", storlek: "50×70", pris: 3700,  sald: false, tema: "Stad & människor" },
-  // Nya 5/12 (farmor via sms). Fönstertavlorna: priset oklart ("1900 kr/st plus 30 procent. Kr 3500"), pris: null = "pris kommer".
+  // Nya 5/12 (farmor via sms). Fönstertavlorna: 2800 kr/st tills vidare (Andreas 5/12, samma som andra 40×50). Farmors sms "1900 kr/st plus 30 procent. Kr 3500" var oklart.
+// 7:ans spårvagn såld (Andreas 5/12).
   // Titlarna tolkade efter fönstrets färg: röd tavla med svart fönster = Svart fönster. Inte bekräftat.
   { nr: 19, titel: "Paret", ny: true,                 bild: "bilder/23.jpg", storlek: "40×50", pris: 2800,  sald: false, tema: "Stad & människor" },
-  { nr: 20, titel: "Svart fönster", ny: true,         bild: "bilder/24.jpg", storlek: "40×50", pris: null,  sald: false, tema: "Stad & människor", teknik: "Akvarell/collage" },
-  { nr: 21, titel: "Rött fönster", ny: true,          bild: "bilder/25.jpg", storlek: "40×50", pris: null,  sald: false, tema: "Stad & människor", teknik: "Akvarell/collage" },
+  { nr: 20, titel: "Svart fönster", ny: true,         bild: "bilder/24.jpg", storlek: "40×50", pris: 2800,  sald: false, tema: "Stad & människor", teknik: "Akvarell/collage" },
+  { nr: 21, titel: "Rött fönster", ny: true,          bild: "bilder/25.jpg", storlek: "40×50", pris: 2800,  sald: false, tema: "Stad & människor", teknik: "Akvarell/collage" },
 ];
 
 // Originalkort och kalender. Tryckta kort och julklappspaketet borttagna 5/12 (Andreas).
