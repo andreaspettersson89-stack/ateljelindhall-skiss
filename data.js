@@ -30,6 +30,16 @@ const VERK = [
   { nr: 22, titel: "Hästen", ny: true,                bild: "bilder/26.jpg", storlek: "40×50", pris: 2800,  sald: false, tema: "Djur & natur" },
   { nr: 23, titel: "Tågperrong", ny: true,            bild: "bilder/27.jpg", storlek: "50×40", pris: 2800,  sald: false, tema: "Stad & människor" },
   { nr: 24, titel: "Nyköpingshus", ny: true,          bild: "bilder/28.jpg", storlek: "50×40", pris: 2800,  sald: false, tema: "Landskap & ljus" },
+  // Nya 6/12 (farmor via sms): tre fåglar 30×30, 900 kr + 30 % = 1200 kr/st.
+  { nr: 25, titel: "Blåmes", ny: true,                bild: "bilder/29.jpg", storlek: "30×30", pris: 1200,  sald: false, tema: "Djur & natur" },
+  { nr: 26, titel: "Sädesärla", ny: true,             bild: "bilder/30.jpg", storlek: "30×30", pris: 1200,  sald: false, tema: "Djur & natur" },
+  { nr: 27, titel: "Koltrast", ny: true,              bild: "bilder/31.jpg", storlek: "30×30", pris: 1200,  sald: false, tema: "Djur & natur" },
+  // Renen: 2200 → 2800 kr. Hammarby: 1900 + 30 % = 2500 kr. Farmor skrev 40×50, men båda är liggande = 50×40.
+  { nr: 28, titel: "Renen", ny: true,                 bild: "bilder/34.jpg", storlek: "50×40", pris: 2800,  sald: false, tema: "Djur & natur" },
+  { nr: 29, titel: "Hammarby", ny: true,              bild: "bilder/35.jpg", storlek: "50×40", pris: 2500,  sald: false, tema: "Stad & människor" },
+  // Sålda, storlek inte angiven av farmor (visas då utan mått).
+  { nr: 30, titel: "Björkskog",                       bild: "bilder/32.jpg", storlek: null,    pris: null,  sald: true,  tema: "Landskap & ljus" },
+  { nr: 31, titel: "Älgvandring",                     bild: "bilder/33.jpg", storlek: null,    pris: null,  sald: true,  tema: "Landskap & ljus" },
 ];
 
 // Originalkort och kalender. Tryckta kort och julklappspaketet borttagna 5/12 (Andreas).

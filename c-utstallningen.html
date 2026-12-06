@@ -127,7 +127,7 @@
       <div class="skylt">
         <div class="nr">${String(i + 1).padStart(2, "0")} / ${VERK.length}</div>
         <h2>${v.titel}</h2>
-        <div class="info">Akvarell · ${v.storlek} cm</div>
+        <div class="info">Akvarell${v.storlek ? " · " + v.storlek + " cm" : ""}</div>
         <div class="pris">${v.sald ? '<span class="rodprick"></span>Såld' : kr(v.pris)}</div>
         ${v.sald ? '<p style="color:var(--mjuk)">Röd prick – den här har hittat ett hem.</p>' : `<button class="knapp kant" data-k="v${v.nr}" onclick="vaxla('v${v.nr}','${v.titel}','${v.bild}',${v.pris})">Lägg i förfrågan</button>`}
       </div>

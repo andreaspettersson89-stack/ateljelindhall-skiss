@@ -157,7 +157,7 @@
     <section class="tema"><h2>${t}</h2><p class="under">${u} Svep i sidled.</p>
       <div class="rad">${VERK.filter(v => v.tema === t).sort((a,b) => (a.sald - b.sald) || ((b.ny ? 1 : 0) - (a.ny ? 1 : 0))).map(v => `
         <div class="tavla" onclick="visa(${v.nr})"><img src="${v.bild}" alt="${v.titel}" loading="lazy">
-          <h3>${v.titel}${v.ny ? ' <span class="ny">Ny</span>' : ""}</h3><div class="info"><span>${v.storlek} cm</span>${v.sald ? '<span class="sald">Såld</span>' : `<span>${v.pris ? "från " + kr(v.pris) : "pris kommer"}</span>`}</div></div>`).join("")}
+          <h3>${v.titel}${v.ny ? ' <span class="ny">Ny</span>' : ""}</h3><div class="info"><span>${v.storlek ? v.storlek + " cm" : ""}</span>${v.sald ? '<span class="sald">Såld</span>' : `<span>${v.pris ? "från " + kr(v.pris) : "pris kommer"}</span>`}</div></div>`).join("")}
       </div></section>`).join("");
 
   document.getElementById("varor").innerHTML = BUTIK.map(b => `
@@ -200,7 +200,7 @@
     const v = VERK.find(x => x.nr === nr);
     document.getElementById("ark").innerHTML = `<button class="stang" onclick="stang()" aria-label="Stäng">×</button>
       <div class="inne"><img src="${v.bild}" alt="${v.titel}"><div>
-        <h2>${v.titel}</h2><p style="color:var(--mjuk)">${v.teknik || "Akvarell"} · ${v.storlek} cm · ${v.tema}${v.sald ? "" : `<br>Passar i en ram ${v.storlek} cm`}</p>
+        <h2>${v.titel}</h2><p style="color:var(--mjuk)">${v.teknik || "Akvarell"}${v.storlek ? " · " + v.storlek + " cm" : ""} · ${v.tema}${v.sald ? "" : `<br>Passar i en ram ${v.storlek} cm`}</p>
         ${v.sald ? '<p style="font-family:Fraunces,serif;font-size:28px;margin:10px 0">Såld</p><p>Den här har hittat ett hem. Vill du ha något liknande? Jag tar gärna beställningar – hör av dig.</p>' : formular(v.titel, '<p class="steg">Med eller utan ram?</p>' + ramval(v) + leveransval(true))}
       </div></div>`;
     document.getElementById("arkhallare").classList.add("oppen");
