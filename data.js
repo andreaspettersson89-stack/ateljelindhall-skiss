@@ -44,7 +44,7 @@ const VERK = [
 
 // Originalkort och kalender. Tryckta kort och julklappspaketet borttagna 5/12 (Andreas).
 const BUTIK = [
-  { typ: "kort",     titel: "Originalkort",           text: "Handmålade akvareller i kortformat, med kuvert. Varje kort är unikt – se några exempel nedan.", pris: "125 kr", bild: "bilder/kort/k03.jpg" },
+  { typ: "kort",     titel: "Originalkort",           text: "Handmålade akvareller i kortformat, med kuvert. Varje kort är unikt – se några exempel nedan.", pris: "125 kr", bild: "bilder/kort/k04.jpg" },
   { typ: "kalender", titel: "Almanacka 2027",         text: "Väggalmanacka med mina akvareller.", pris: "250 kr", bild: "bilder/kalender.jpg" },
 ];
 
